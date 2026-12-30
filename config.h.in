@@ -1,0 +1,17 @@
+#pragma once
+#define PACKAGE_NAME "pkgconf"
+#define PACKAGE_VERSION "@PKGCONF_VERSION@"
+#define PACKAGE_BUGREPORT "https://github.com/pkgconf/pkgconf/issues"
+#define PKG_DEFAULT_PATH "/usr/local/lib/pkgconfig:/usr/local/lib64/pkgconfig:/usr/local/share/pkgconfig:/usr/lib/pkgconfig:/usr/lib64/pkgconfig:/usr/share/pkgconfig"
+#define SYSTEM_LIBDIR "/usr/lib64:/usr/lib"
+#define SYSTEM_INCLUDEDIR "/usr/include"
+#define PERSONALITY_PATH "/usr/local/share/pkgconfig/personality.d:/usr/share/pkgconfig/personality.d"
+#define HAVE_DECL_STRNDUP 1
+#define HAVE_STRNDUP 1
+#define HAVE_DECL_REALLOCARRAY 0
+#define HAVE_DECL_PLEDGE 0
+#define HAVE_DECL_UNVEIL 0
+#define HAVE_DECL_READLINKAT 0
+#define HAVE_DECL_MKDTEMP 0
+#define HAVE_DECL_GETC_UNLOCKED 0
+#define HAVE_DECL_NL_LANGINFO_L 0

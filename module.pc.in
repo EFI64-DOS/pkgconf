@@ -1,0 +1,10 @@
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib64
+includedir=${prefix}/include
+
+Name: @module@
+Description: @description@
+Version: @version@
+Libs: -L${libdir} -l@library@
+Cflags: -I${includedir}@extra@
