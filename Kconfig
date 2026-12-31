@@ -1,0 +1,4 @@
+config PKGCONF
+    bool "pkgconf, pkg-config and .pc files"
+    default y if !MINIMAL
+    select SDK

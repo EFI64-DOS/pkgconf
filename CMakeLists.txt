@@ -42,6 +42,11 @@ string(REGEX MATCH "[0-9]+[.][0-9]+" curses_version "${curses_version}")
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
     "${src}/meson.build" "${EFI64DOS_WORKSPACE}/system/VERSION" "${EFI64DOS_WORKSPACE}/ncurses/upstream/VERSION")
 guest_pc(efi64dos "${os_version}" efi64dos_musl "EFI64-DOS native C runtime" "")
+set(zheader "${EFI64DOS_WORKSPACE}/zlib/upstream/zlib.h")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${zheader}")
+file(STRINGS "${zheader}" zversion REGEX "^#define ZLIB_VERSION ")
+string(REGEX MATCH "[0-9]+([.][0-9]+)+" zversion "${zversion}")
+guest_pc(zlib "${zversion}" z "zlib compression and gzip I/O" "")
 guest_pc(ncurses "${curses_version}" ncurses "EFI64-DOS terminal interface" "")
 guest_pc(libpkgconf "${PKGCONF_VERSION}" pkgconf "Package metadata and dependency resolver" "/pkgconf -DPKGCONFIG_IS_STATIC")
 
